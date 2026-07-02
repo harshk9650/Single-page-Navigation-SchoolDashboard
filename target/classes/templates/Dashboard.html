@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>School Portal</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial, sans-serif;
+            margin:20px;
+            background:#ffffff;
+        }
+
+        /* Navbar */
+        nav{
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            justify-content:center;
+            background:#f4f4f4;
+            padding:20px;
+            margin-bottom:20px;
+        }
+
+        nav h2{
+            margin-bottom:15px;
+        }
+
+        .nav-links{
+            display:flex;
+            gap:25px;
+        }
+
+        .nav-links a{
+            text-decoration:none;
+            color:black;
+            font-weight:bold;
+        }
+
+        .nav-links a:hover{
+            color:blue;
+        }
+
+        .container{
+            margin:0;
+        }
+
+        .main-container{
+            display:grid;
+            grid-template-columns:20% 60% 20%;
+            min-height:70vh;
+            gap:0;
+        }
+
+        .left-panel,
+        .center-panel,
+        .right-panel{
+            padding:20px;
+        }
+
+        /* Left Sidebar */
+        .left-panel{
+            background:grey;
+            display:flex;
+            flex-direction:column;
+            gap:15px;
+        }
+
+        .left-panel a{
+            text-decoration:none;
+            color:white;
+        }
+
+        /* Center */
+        .center-panel{
+            background:white;
+            text-align:center;
+            border-left:1px solid #ccc;
+            border-right:1px solid #ccc;
+        }
+
+        .center-panel h3,
+        .center-panel h2{
+            margin-bottom:10px;
+        }
+
+        .center-panel img{
+            margin-top:20px;
+            max-width:100%;
+            height:auto;
+        }
+
+        /* Right Sidebar */
+        .right-panel{
+            background:#f4f4f4;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>School Portal</h2>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/about" target="_blank">About</a>
+            <a href="/contact">Contact</a>
+            <a href="/student">Student</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="main-container">
+
+            <!-- Left Sidebar -->
+            <div class="left-panel">
+                <a href="/l1">Link 1</a>
+                <a href="/l2">Link 2</a>
+                <a href="/l3">Link 3</a>
+            </div>
+
+            <!-- Center Content -->
+            <div class="center-panel">
+                <h3 th:text="${title}"></h3>
+                <h3 th:text="${message}"></h3>
+                <h3 th:text="${course}"></h3>
+                <h2 th:text="${pic}"></h2>
+
+                <img th:if="${pic != null}"
+                     th:src="@{/images/{image}.jpg(image=${pic})}"
+                     alt="Image">
+            </div>
+
+            <!-- Right Sidebar -->
+            <div class="right-panel">
+                <h3>Right Sidebar</h3>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
